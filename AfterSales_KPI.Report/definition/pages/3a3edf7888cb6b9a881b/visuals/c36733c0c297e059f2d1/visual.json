@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c36733c0c297e059f2d1",
+  "position": {
+    "x": 1011.5726045998473,
+    "y": 0,
+    "z": 6000,
+    "height": 114.71441907833319,
+    "width": 166.85733684121192,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ServiceVisits"
+                    }
+                  },
+                  "Property": "Service_CSAT_avg"
+                }
+              },
+              "queryRef": "ServiceVisits.Service_CSAT_avg",
+              "nativeQueryRef": "Service_CSAT_avg"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3ae156b8e4355524775f",
+        "field": {
+          "Arithmetic": {
+            "Left": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ServiceVisits"
+                  }
+                },
+                "Property": "service_visits"
+              }
+            },
+            "Right": {
+              "ScopedEval": {
+                "Expression": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "ServiceVisits"
+                      }
+                    },
+                    "Property": "service_visits"
+                  }
+                },
+                "Scope": []
+              }
+            },
+            "Operator": 3
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      }
+    ]
+  }
+}

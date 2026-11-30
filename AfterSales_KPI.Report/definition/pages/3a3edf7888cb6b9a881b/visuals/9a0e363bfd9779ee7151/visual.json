@@ -1,0 +1,110 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9a0e363bfd9779ee7151",
+  "position": {
+    "x": 844.71526775863538,
+    "y": 0,
+    "z": 5000,
+    "height": 114.71441907833319,
+    "width": 166.85733684121192,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ServiceVisits"
+                    }
+                  },
+                  "Property": "service_visits"
+                }
+              },
+              "queryRef": "ServiceVisits.service_visits",
+              "nativeQueryRef": "service_visits",
+              "format": "0"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ServiceVisits.service_visits"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c6d624039ace64e34820",
+        "field": {
+          "Arithmetic": {
+            "Left": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ServiceVisits"
+                  }
+                },
+                "Property": "service_visits"
+              }
+            },
+            "Right": {
+              "ScopedEval": {
+                "Expression": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "ServiceVisits"
+                      }
+                    },
+                    "Property": "service_visits"
+                  }
+                },
+                "Scope": []
+              }
+            },
+            "Operator": 3
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "482d67184f92435252d4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ServiceVisits"
+              }
+            },
+            "Property": "service_visits"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

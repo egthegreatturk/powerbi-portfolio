@@ -1,0 +1,245 @@
+expression DataFolder = "Z:\data\raw" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9230c717-b83e-4073-a51b-6d197d66dc53
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression Parameter1 = #"Sample File" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 9817ef6a-1c0b-4756-9bec-d906c3787d4b
+	queryGroup: 'Transform File from Dealers\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter2 = #"Sample File (2)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (2)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: b3f703e5-3dcc-4dd0-a4c0-ce459ab77129
+	queryGroup: 'Transform File from SlaTargets\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter3 = #"Sample File (3)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (3)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 49013886-b121-4e4e-ad09-8541e21060d6
+	queryGroup: 'Transform File from KpiTargets\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter4 = #"Sample File (4)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (4)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: b1f1eee6-e59b-4149-9be4-03cfaa38e35d
+	queryGroup: 'Transform File from ServiceVisits\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter5 = #"Sample File (5)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (5)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 585403db-3070-4f57-8baf-609c62c8c5a1
+	queryGroup: 'Transform File from Tickets\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression RawFiles =
+		let
+		    Source = Folder.Files(DataFolder)
+		in
+		    Source
+	lineageTag: 673009c5-f30b-446b-81c4-cb58e923ece7
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Sample File' =
+		let
+		    Source = RawFiles,
+		    #"Filtered Rows" = Table.SelectRows(Source, each [Name] = "dealers.csv"),
+		    Navigation1 = #"Filtered Rows"{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 4fcf56ab-6ae7-46e8-a42e-65a6decf9060
+	queryGroup: 'Transform File from Dealers\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File' =
+		let
+		    Source = Csv.Document(Parameter1,[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: e6554550-bb3d-4df1-97e8-c5635df854b0
+	queryGroup: 'Transform File from Dealers'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File' =
+		let
+		    Source = (Parameter1 as binary) => let
+		    Source = Csv.Document(Parameter1,[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transform Sample File""}" ]
+	lineageTag: eba87db8-6e12-476e-b9e2-89678865b6be
+	queryGroup: 'Transform File from Dealers\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression 'Sample File (2)' =
+		let
+		    Source = RawFiles,
+		    #"Filtered Rows" = Table.SelectRows(Source, each [Name] = "sla_targets.csv"),
+		    Navigation1 = #"Filtered Rows"{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 93735450-8ad0-4270-86db-cb74086a80c7
+	queryGroup: 'Transform File from SlaTargets\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (2)' =
+		let
+		    Source = Csv.Document(Parameter2,[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 9acb3645-bc28-4189-920a-fb9049fc2087
+	queryGroup: 'Transform File from SlaTargets'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (2)' =
+		let
+		    Source = (Parameter2 as binary) => let
+		    Source = Csv.Document(Parameter2,[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transform Sample File (2)""}" ]
+	lineageTag: 6d825078-639c-4aac-8ccb-f1004c4e1c8e
+	queryGroup: 'Transform File from SlaTargets\Helper Queries'
+
+	annotation PBI_ResultType = Exception
+
+expression 'Sample File (3)' =
+		let
+		    Source = RawFiles,
+		    #"Filtered Rows" = Table.SelectRows(Source, each [Name] = "kpi_targets.csv"),
+		    Navigation1 = #"Filtered Rows"{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 4f24fcfe-ba3a-4d65-b164-78fc7407bb1b
+	queryGroup: 'Transform File from KpiTargets\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (3)' =
+		let
+		    Source = Csv.Document(Parameter3,[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 6bc83a6f-24bd-496f-afbf-ceedd090d0b6
+	queryGroup: 'Transform File from KpiTargets'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (3)' =
+		let
+		    Source = (Parameter3 as binary) => let
+		    Source = Csv.Document(Parameter3,[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transform Sample File (3)""}" ]
+	lineageTag: 39e246b4-8d8d-402f-aee3-6484f63a1223
+	queryGroup: 'Transform File from KpiTargets\Helper Queries'
+
+	annotation PBI_ResultType = Exception
+
+expression 'Sample File (4)' =
+		let
+		    Source = RawFiles,
+		    #"Filtered Rows" = Table.SelectRows(Source, each [Name] = "service_visits.csv"),
+		    Navigation1 = #"Filtered Rows"{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 134f1697-0b63-4318-8640-94492b63b9ab
+	queryGroup: 'Transform File from ServiceVisits\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (4)' =
+		let
+		    Source = Csv.Document(Parameter4,[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: 29b5b8fe-395b-4090-84dc-ae5c396f7ee1
+	queryGroup: 'Transform File from ServiceVisits'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (4)' =
+		let
+		    Source = (Parameter4 as binary) => let
+		    Source = Csv.Document(Parameter4,[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transform Sample File (4)""}" ]
+	lineageTag: d6baa3c1-fa9f-4ca3-8384-978dbb85105e
+	queryGroup: 'Transform File from ServiceVisits\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression 'Sample File (5)' =
+		let
+		    Source = RawFiles,
+		    #"Filtered Rows" = Table.SelectRows(Source, each Text.EndsWith([Folder Path], "\tickets\")),
+		    #"Filtered Rows1" = Table.SelectRows(#"Filtered Rows", each [Extension] = ".csv"),
+		    Navigation1 = #"Filtered Rows1"{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 00676c95-3352-4808-89db-e0a91a6b2fc0
+	queryGroup: 'Transform File from Tickets\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (5)' =
+		let
+		    Source = Csv.Document(Parameter5,[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    Custom1 = Table.RenameColumns(#"Promoted Headers", {{"Kanal", "channel"}}, MissingField.Ignore)
+		in
+		    Custom1
+	lineageTag: 7b0292a8-10b7-4fc2-b67a-e880107c55ec
+	queryGroup: 'Transform File from Tickets'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (5)' =
+		let
+		    Source = (Parameter5 as binary) => let
+		    Source = Csv.Document(Parameter5,[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    Custom1 = Table.RenameColumns(#"Promoted Headers", {{"Kanal", "channel"}}, MissingField.Ignore)
+		in
+		    Custom1
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transform Sample File (5)""}" ]
+	lineageTag: b032cca3-0f65-411d-8a93-9399968075b9
+	queryGroup: 'Transform File from Tickets\Helper Queries'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+

@@ -1,0 +1,36 @@
+table 'RawFiles (2)'
+	lineageTag: 2eb04ac7-e4cf-4cc4-95df-d83fb741de53
+
+	column columns
+		dataType: string
+		lineageTag: 6b67c9a1-ac46-437e-91ae-33523287881a
+		summarizeBy: none
+		sourceColumn: columns
+
+		annotation SummarizationSetBy = Automatic
+
+	column columns_grouped
+		dataType: int64
+		formatString: 0
+		lineageTag: 507b073c-fb2e-4b77-b390-71ab1610bc6c
+		summarizeBy: sum
+		sourceColumn: columns_grouped
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'RawFiles (2)' = m
+		mode: import
+		source =
+				let
+				    Source = RawFiles,
+				    #"Filtered Rows" = Table.SelectRows(Source, each Text.EndsWith([Folder Path], "\tickets\")),
+				    #"Filtered Rows1" = Table.SelectRows(#"Filtered Rows", each [Extension] = ".csv"),
+				    #"Added Custom" = Table.AddColumn(#"Filtered Rows1", "columns", each Text.Combine(Table.ColumnNames(Table.PromoteHeaders(Csv.Document([Content]))), ", ")),
+				    #"Grouped Rows" = Table.Group(#"Added Custom", {"columns"}, {{"columns_grouped", each Table.RowCount(_), Int64.Type}})
+				in
+				    #"Grouped Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

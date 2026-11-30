@@ -1,0 +1,11 @@
+# Power BI project (.pbip): keep the model and report definitions, not local caches
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix.bak
+**/.goutputstream-*
+# OS / Python
+.DS_Store
+__pycache__/
+.venv/
+# Local workaround folder for the shared-drive connection, not part of the project
+project/

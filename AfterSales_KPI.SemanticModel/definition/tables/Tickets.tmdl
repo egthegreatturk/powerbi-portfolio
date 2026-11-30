@@ -1,0 +1,290 @@
+table Tickets
+	lineageTag: 1d43a194-4a35-4325-a923-0ceb1d67de13
+
+	measure clean_tickets = ```
+			
+			VAR _clean_rows = 
+			    COUNTROWS(
+			        FILTER(
+			            Tickets,
+			            ISBLANK(Tickets[dq_issue])
+			        ))
+			RETURN
+			_clean_rows
+			```
+		formatString: 0
+		lineageTag: e113841e-b733-4ed4-8b18-a8265fae85b7
+
+	measure tickets_flagged = ```
+			
+			VAR _flagged_rows = 
+			    COUNTROWS(
+			        FILTER(
+			            Tickets,
+			            NOT ISBLANK(Tickets[dq_issue])
+			        ))
+			RETURN
+			_flagged_rows
+			```
+		formatString: 0
+		lineageTag: f42f4071-9e23-4a94-a6f9-effa5004fa35
+
+	measure _sla_target_pct = ```
+			
+			VAR sla_within = 
+			    COUNTROWS(
+			        FILTER(
+			            Tickets,
+			            ISBLANK(Tickets[dq_issue]) && Tickets[first_response_min] <= RELATED(SlaTargets[first_response_target_min] )
+			        )
+			    )
+			RETURN
+			DIVIDE( sla_within, [clean_tickets])
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b4a71b66-3ec1-49d3-a358-516dee7fb173
+
+	measure resolved_within_pct = ```
+			
+			VAR _resolved_within = 
+			    COUNTROWS(
+			        FILTER(
+			            Tickets,
+			            ISBLANK(Tickets[dq_issue]) && Tickets[status] = "Çözüldü" && (Tickets[resolved_at] - Tickets[created_at]) *24 <= RELATED(SlaTargets[resolution_target_hours])))
+			VAR _clean_solved = 
+			    COUNTROWS(
+			        FILTER(
+			            Tickets,
+			            ISBLANK(Tickets[dq_issue]) && Tickets[status] = "Çözüldü"))
+			RETURN
+			DIVIDE(_resolved_within, _clean_solved)
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c7f9d948-bbd7-46b7-a390-152ef933c430
+
+	measure CallCenter_CSAT_avg =
+			
+			VAR _avg_csat =
+			        CALCULATE(
+			            AVERAGE(Tickets[csat_score]), ISBLANK(Tickets[dq_issue]))
+			RETURN
+			_avg_csat
+		lineageTag: 92ad731d-0a0e-43c4-bce7-09defb5f596a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure resolved_tickets = ```
+			
+			VAR _resolved_count = 
+			    CALCULATE(
+			        COUNTROWS(
+			            FILTER(
+			                Tickets,
+			                ISBLANK(Tickets[dq_issue]) && Tickets[status] = "Çözüldü"
+			            )), USERELATIONSHIP('Date'[Date], Tickets[resolved_date])
+			    )
+			RETURN
+			_resolved_count
+			```
+		formatString: 0
+		lineageTag: 0a4e919d-e3dc-452d-9410-d70f018fc947
+
+	column ticket_id
+		dataType: string
+		lineageTag: dc3cc529-58e6-406c-bdfa-72a245cd988b
+		summarizeBy: none
+		sourceColumn: ticket_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file
+		dataType: string
+		lineageTag: 18e757df-d28a-4588-82ad-22c0d7e8ad92
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f04694d9-b1e5-4608-869b-880f972d6ab6
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: 611fc0d5-e4c6-4ff4-836f-2d4ba6455b47
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: ece51c78-37fd-43c9-bd26-970d62f9c927
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column dealer_id
+		dataType: string
+		lineageTag: 70ad3638-5a5f-45ba-b7d1-9f7d8ed8395b
+		summarizeBy: none
+		sourceColumn: dealer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_response_min
+		dataType: double
+		lineageTag: c3599f22-69c5-4f18-8280-f85467a76c21
+		summarizeBy: sum
+		sourceColumn: first_response_min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column resolved_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b0a69164-363d-47cc-bdad-ef9b7af58e69
+		summarizeBy: none
+		sourceColumn: resolved_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 5d48b0e7-5533-48a5-b864-b43d01b5ac06
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column csat_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 09c2fc53-f41c-4ca2-b847-d2761b049197
+		summarizeBy: sum
+		sourceColumn: csat_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column copy_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a84b3ba-9e1f-4b95-842b-6fada4137d22
+		summarizeBy: sum
+		sourceColumn: copy_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_issue
+		dataType: string
+		lineageTag: ed12cc60-81a6-48e6-860f-a2d88e5bc30f
+		summarizeBy: none
+		sourceColumn: dq_issue
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8b2cbf21-b3e0-4458-a4af-4342d8c718e6
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column created_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 56fdddd8-cd71-443d-9b9e-356303a00ba0
+		summarizeBy: sum
+		sourceColumn: created_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column resolved_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7269930b-718e-462b-9782-5a8c61320136
+		summarizeBy: none
+		sourceColumn: resolved_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column created_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9e745b6b-0684-422f-b7dc-c0db50b8fd05
+		summarizeBy: none
+		sourceColumn: created_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column resolved_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 2992db98-adbe-464a-9763-2233cbb4b982
+		summarizeBy: sum
+		sourceColumn: resolved_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tickets = m
+		mode: import
+		source =
+				let
+				    Source = RawFiles,
+				    #"Filtered Rows" = Table.SelectRows(Source, each Text.EndsWith([Folder Path], "\tickets\")),
+				    #"Filtered Rows1" = Table.SelectRows(#"Filtered Rows", each [Extension] = ".csv"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(#"Filtered Rows1", each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (5)", each #"Transform File (5)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (5)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (5)", Table.ColumnNames(#"Transform File (5)"(#"Sample File (5)"))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table Column1",{{"first_response_min", type number}, {"csat_score", Int64.Type}, {"created_at", type datetime}, {"resolved_at", type datetime}, {"ticket_id", type text}, {"channel", type text}, {"category", type text}, {"dealer_id", type text}, {"status", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Source.Name", "source_file"}}),
+				    #"Grouped Rows" = Table.Group(#"Renamed Columns", {"ticket_id"}, {{"rows", each _, type table [source_file=text, ticket_id=nullable text, created_at=nullable datetime, channel=nullable text, category=nullable text, dealer_id=nullable text, first_response_min=nullable number, resolved_at=nullable datetime, status=nullable text, csat_score=nullable number]}}),
+				    #"Added Custom" = Table.AddColumn(#"Grouped Rows", "Custom", each Table.AddIndexColumn([rows], "copy_no", 1, 1)),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Added Custom",{{"Custom", "numbered"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns2",{"rows"}),
+				    #"Expanded Custom" = Table.ExpandTableColumn(#"Removed Columns", "numbered", {"source_file", "created_at", "channel", "category", "dealer_id", "first_response_min", "resolved_at", "status", "csat_score", "copy_no"}, {"source_file", "created_at", "channel", "category", "dealer_id", "first_response_min", "resolved_at", "status", "csat_score", "copy_no"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Expanded Custom",{{"ticket_id", type text}, {"created_at", type datetime}, {"channel", type text}, {"category", type text}, {"dealer_id", type text}, {"first_response_min", type number}, {"resolved_at", type datetime}, {"status", type text}, {"csat_score", Int64.Type}, {"copy_no", Int64.Type}, {"source_file", type text}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type1", {"dealer_id"}, Dealers, {"dealer_id"}, "Dealers", JoinKind.LeftOuter),
+				    #"Expanded Dealers" = Table.ExpandTableColumn(#"Merged Queries", "Dealers", {"dealer_id"}, {"dealer_id.1"}),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Expanded Dealers",{{"dealer_id.1", "dealer_found"}}),
+				    #"Added Custom1" = Table.AddColumn(#"Renamed Columns3", "dq_issue", each if [copy_no] > 1 then "duplicate row"
+				else if [resolved_at] <> null and [resolved_at] < [created_at] then "resolved before created"
+				else if [first_response_min] < 0 then "negative first response"
+				else if [dealer_id] <> "" and [dealer_found] = null then "unknown dealer_id"
+				else null),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Added Custom1",{"dealer_found"}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Removed Columns1",{{"dq_issue", type text}}),
+				    created_date = Table.AddColumn(#"Changed Type2", "Date", each DateTime.Date([created_at]), type date),
+				    #"Inserted Hour" = Table.AddColumn(created_date, "Hour", each Time.Hour([created_at]), Int64.Type),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Inserted Hour",{{"Hour", "created_hour"}}),
+				    #"Inserted Date" = Table.AddColumn(#"Renamed Columns4", "Date.1", each DateTime.Date([resolved_at]), type date),
+				    #"Renamed Columns5" = Table.RenameColumns(#"Inserted Date",{{"Date.1", "resolved_date"}}),
+				    #"Inserted Date1" = Table.AddColumn(#"Renamed Columns5", "Date.1", each DateTime.Date([created_at]), type date),
+				    #"Renamed Columns6" = Table.RenameColumns(#"Inserted Date1",{{"Date.1", "created_date"}}),
+				    resolved_hour = Table.AddColumn(#"Renamed Columns6", "Hour", each Time.Hour([resolved_at]), Int64.Type),
+				    #"Renamed Columns7" = Table.RenameColumns(resolved_hour,{{"Hour", "resolved_hour"}})
+				in
+				    #"Renamed Columns7"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

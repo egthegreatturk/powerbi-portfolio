@@ -1,0 +1,25 @@
+relationship 9bec612a-875a-c119-d10a-6fb76bbac950
+	fromColumn: ServiceVisits.dealer_id
+	toColumn: Dealers.dealer_id
+
+relationship 3c942e88-9b7b-8ffb-b336-b220ec2447f1
+	fromColumn: Tickets.dealer_id
+	toColumn: Dealers.dealer_id
+
+relationship 6234909f-ecff-5e59-9de2-0eb429bba1d0
+	fromColumn: Tickets.category
+	toColumn: SlaTargets.category
+
+relationship da40d695-a9cf-b3f8-2087-740168997f5d
+	fromColumn: ServiceVisits.opened_on
+	toColumn: Date.Date
+
+relationship c9c6ce68-d13c-c240-4bef-c83d8ffe0706
+	fromColumn: Tickets.created_date
+	toColumn: Date.Date
+
+relationship e09d0f7a-bfa6-a8f3-f0e3-f7e71cdab3c7
+	isActive: false
+	fromColumn: Tickets.resolved_date
+	toColumn: Date.Date
+

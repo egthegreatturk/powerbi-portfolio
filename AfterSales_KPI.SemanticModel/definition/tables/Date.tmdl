@@ -1,0 +1,115 @@
+table Date
+	lineageTag: 4102d6b9-7813-4815-9b70-46bdde326af3
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 8c5bc89b-e466-4ab3-9565-7b2edd2aba41
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 820236ee-2d4a-49a0-aae9-1e1e5497d526
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 2c803ae8-48dc-4bbd-a328-0a744767d092
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month No'
+		formatString: 0
+		lineageTag: 9004e34d-804b-4ff8-bfaf-09a18deb827d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 7eb5fa37-0fab-4143-ad8f-51449c8e6255
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month No'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		lineageTag: e446256e-c201-4e51-b245-22fd271ac576
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday No'
+		formatString: 0
+		lineageTag: ac05e060-0078-4cc3-8b1d-9a347c21700e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Weekday No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		lineageTag: a1ba0b28-720f-4bb9-ab02-bb4f13939999
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+		sortByColumn: 'Weekday No'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Weekend'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8d17132c-d253-49e3-ad0e-a06ff27eed87
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Is Weekend]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Has Data'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 84a20198-eba4-4d48-9d1d-c5c56fd4d5e5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Has Data]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = calculated
+		mode: import
+		source =
+				
+				VAR StartDate = DATE ( YEAR ( MIN ( ServiceVisits[opened_on] ) ), 1, 1 )
+				VAR EndDate = DATE ( YEAR ( MAX ( Tickets[resolved_at] ) ), 12, 31 )
+				RETURN
+				ADDCOLUMNS (
+				    CALENDAR ( StartDate, EndDate ),
+				    "Year", YEAR ( [Date] ),
+				    "Quarter", "Q" & QUARTER ( [Date] ),
+				    "Month No", MONTH ( [Date] ),
+				    "Month", FORMAT ( [Date], "MMM" ),
+				    "Year Month", FORMAT ( [Date], "YYYY-MM" ),
+				    "Weekday No", WEEKDAY ( [Date], 2 ),
+				    "Weekday", FORMAT ( [Date], "ddd" ),
+				    "Is Weekend", WEEKDAY ( [Date], 2 ) > 5,
+				    "Has Data", [Date] <= MAX ( Tickets[created_date] )
+				)
+
+	annotation PBI_Id = db1c73148f0644adba6af76df8bc18db
+

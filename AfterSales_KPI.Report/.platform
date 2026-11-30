@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AfterSales_KPI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f1a1ba40-a942-49d8-b066-bf1e777a49a6"
+  }
+}

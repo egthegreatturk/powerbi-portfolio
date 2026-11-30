@@ -1,0 +1,82 @@
+table Dealers
+	lineageTag: 3f7c1ee6-fdc6-449f-bb8c-8f398144bc67
+
+	column 'Source.Name'
+		dataType: string
+		lineageTag: 91f83b5e-676d-4f0d-aac7-14f61342040a
+		summarizeBy: none
+		sourceColumn: Source.Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column dealer_id
+		dataType: string
+		lineageTag: fa5ccbfe-9d9b-4287-a492-21387a35d2f1
+		summarizeBy: none
+		sourceColumn: dealer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column dealer_name
+		dataType: string
+		lineageTag: cc227066-7827-4a29-8409-bad7a0efeaa6
+		summarizeBy: none
+		sourceColumn: dealer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 08dd60fb-c68c-4942-805c-7acc7596a7d4
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 7651a3fc-1dcc-4be7-89b9-638f39b483e7
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_bays
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e8f59ac-65aa-4185-9be3-a4e1d35a3287
+		summarizeBy: sum
+		sourceColumn: service_bays
+
+		annotation SummarizationSetBy = Automatic
+
+	column opened_on
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 32c3a715-f592-41e4-8bb7-958b06c47347
+		summarizeBy: none
+		sourceColumn: opened_on
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Dealers = m
+		mode: import
+		source =
+				let
+				    Source = RawFiles,
+				    #"Filtered Rows" = Table.SelectRows(Source, each [Name] = "dealers.csv"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(#"Filtered Rows", each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File", each #"Transform File"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File", Table.ColumnNames(#"Transform File"(#"Sample File"))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table Column1",{{"Source.Name", type text}, {"dealer_id", type text}, {"dealer_name", type text}, {"city", type text}, {"region", type text}, {"service_bays", Int64.Type}, {"opened_on", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

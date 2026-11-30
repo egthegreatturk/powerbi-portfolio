@@ -1,0 +1,66 @@
+table KpiTargets
+	lineageTag: 9d8afa51-b14b-45eb-8c3a-a6e3dc25106c
+
+	column 'Source.Name'
+		dataType: string
+		lineageTag: 1ab8c4e3-b1df-461b-b8c2-f86db580fa47
+		summarizeBy: none
+		sourceColumn: Source.Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column kpi
+		dataType: string
+		lineageTag: 972dd39c-4e9a-4d38-bbb5-129fde414cad
+		summarizeBy: none
+		sourceColumn: kpi
+
+		annotation SummarizationSetBy = Automatic
+
+	column target
+		dataType: double
+		lineageTag: e8230d9d-2ed5-4a40-abcc-641ba91219af
+		summarizeBy: sum
+		sourceColumn: target
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amber_threshold
+		dataType: double
+		lineageTag: 7fe94e31-6e1d-4981-8e1a-3e12c9661587
+		summarizeBy: sum
+		sourceColumn: amber_threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column better_when
+		dataType: string
+		lineageTag: 4869b375-57b8-4f93-8534-4c6c68bf3534
+		summarizeBy: none
+		sourceColumn: better_when
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KpiTargets = m
+		mode: import
+		source =
+				let
+				    Source = RawFiles,
+				    #"Filtered Rows" = Table.SelectRows(Source, each [Name] = "kpi_targets.csv"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(#"Filtered Rows", each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (3)", each #"Transform File (3)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (3)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (3)", Table.ColumnNames(#"Transform File (3)"(#"Sample File (3)"))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table Column1",{{"Source.Name", type text}, {"kpi", type text}, {"target", type number}, {"amber_threshold", type number}, {"better_when", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

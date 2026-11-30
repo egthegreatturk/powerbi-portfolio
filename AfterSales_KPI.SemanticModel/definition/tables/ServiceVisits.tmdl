@@ -1,0 +1,215 @@
+table ServiceVisits
+	lineageTag: 63833c3e-7b38-4f24-9d2c-30a8b57b178e
+
+	measure service_visits =
+			
+			VAR _visit_count =
+			    COUNTROWS(
+			        FILTER(
+			            ServiceVisits,
+			            ISBLANK(ServiceVisits[dq_issue])
+			        )
+			    )
+			RETURN
+			_visit_count
+		formatString: 0
+		lineageTag: 3f0c4fa1-112c-42ba-b37e-8e5e66ac6d65
+
+	measure Service_CSAT_avg =
+			
+			VAR _service_csat =
+			    CALCULATE(
+			        AVERAGE(ServiceVisits[csat_score]), ISBLANK(ServiceVisits[dq_issue])
+			    )
+			RETURN
+			_service_csat
+		lineageTag: 5cb31ca0-67e7-44a2-8bf7-d24c42a12db9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure on_time_pct =
+			
+			VAR on_time =
+			    COUNTROWS(
+			        FILTER(
+			            ServiceVisits,
+			            ISBLANK(ServiceVisits[dq_issue]) && ServiceVisits[closed_on] - ServiceVisits[opened_on] <= ServiceVisits[promised_days]
+			        )
+			    )
+			RETURN
+			DIVIDE(on_time, ServiceVisits[service_visits])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 57437c5c-3211-4a38-bb11-f9fed26a4140
+
+	measure comeback_pct =
+			
+			VAR _comeback =
+			    CALCULATE(
+			        SUM(ServiceVisits[comeback_30d]), ISBLANK(ServiceVisits[dq_issue])
+			    )
+			RETURN
+			DIVIDE(_comeback, [service_visits])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 0b2296a5-8094-4657-ade8-bacd89c2533f
+
+	column 'Source.Name'
+		dataType: string
+		lineageTag: a9639ef2-da78-4d2e-8c80-ec1bb31eb636
+		summarizeBy: none
+		sourceColumn: Source.Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column visit_id
+		dataType: string
+		lineageTag: e2818eb4-677e-4103-ac6a-ff4d912fb407
+		summarizeBy: none
+		sourceColumn: visit_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column dealer_id
+		dataType: string
+		lineageTag: 675069bc-0bde-4433-b4a8-3901d7a00372
+		summarizeBy: none
+		sourceColumn: dealer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column opened_on
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f5e44c32-656f-4425-a11a-de9d7dd66d15
+		summarizeBy: none
+		sourceColumn: opened_on
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column closed_on
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 94f592d1-72b0-4672-b53f-cd13142173a8
+		summarizeBy: none
+		sourceColumn: closed_on
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column brand
+		dataType: string
+		lineageTag: c21747bd-8489-4210-a45f-22ce6a81eff1
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_type
+		dataType: string
+		lineageTag: b47c7e35-c21a-4740-adc8-a3cff9cf53ad
+		summarizeBy: none
+		sourceColumn: service_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column labour_hours
+		dataType: double
+		lineageTag: 6ce70a77-bddc-4fa4-999d-31aba959a224
+		summarizeBy: sum
+		sourceColumn: labour_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column labour_cost_try
+		dataType: double
+		lineageTag: 4d994a57-d93b-43bf-9b6d-97345e4c29cf
+		summarizeBy: sum
+		sourceColumn: labour_cost_try
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column parts_cost_try
+		dataType: double
+		lineageTag: d9f37d14-2318-4901-b9af-e0e99193bec7
+		summarizeBy: sum
+		sourceColumn: parts_cost_try
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column promised_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 21256d06-3480-4fe9-95c4-4c889f0dd87a
+		summarizeBy: sum
+		sourceColumn: promised_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column csat_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b521564-8f04-4c74-bd09-e299b33b8054
+		summarizeBy: sum
+		sourceColumn: csat_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column comeback_30d
+		dataType: int64
+		formatString: 0
+		lineageTag: e55b9953-b4e6-4ac2-96fd-eb587c43289a
+		summarizeBy: sum
+		sourceColumn: comeback_30d
+
+		annotation SummarizationSetBy = Automatic
+
+	column dealer_id_was_lower
+		dataType: string
+		lineageTag: f7916064-6d5a-4482-acd9-aa336cc03b53
+		summarizeBy: none
+		sourceColumn: dealer_id_was_lower
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_issue
+		dataType: string
+		lineageTag: aaba7120-cf19-4a7e-ae30-f6645b2994d7
+		summarizeBy: none
+		sourceColumn: dq_issue
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ServiceVisits = m
+		mode: import
+		source =
+				let
+				    Source = RawFiles,
+				    #"Filtered Rows" = Table.SelectRows(Source, each [Name] = "service_visits.csv"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(#"Filtered Rows", each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (4)", each #"Transform File (4)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (4)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (4)", Table.ColumnNames(#"Transform File (4)"(#"Sample File (4)"))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table Column1",{{"Source.Name", type text}, {"visit_id", type text}, {"dealer_id", type text}, {"opened_on", type date}, {"closed_on", type date}, {"brand", type text}, {"service_type", type text}, {"labour_hours", type number}, {"labour_cost_try", type number}, {"parts_cost_try", type number}, {"promised_days", Int64.Type}, {"csat_score", Int64.Type}, {"comeback_30d", Int64.Type}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "dealer_id_was_lower", each [dealer_id] <> Text.Upper([dealer_id])),
+				    #"Uppercased Text" = Table.TransformColumns(#"Added Custom",{{"dealer_id", Text.Upper, type text}}),
+				    #"Added Custom1" = Table.AddColumn(#"Uppercased Text", "dq_issue", each if [parts_cost_try] < 0 then "negative parts cost"
+				else if [closed_on] < [opened_on] then "closed before opened"
+				else if [labour_hours] > 40 then "labour hours > 40"
+				else if [csat_score] <> null and ([csat_score] < 1 or [csat_score] > 5) then "CSAT outside 1-5"
+				else null)
+				in
+				    #"Added Custom1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,56 @@
+table SlaTargets
+	lineageTag: b6c70e00-10d2-49b6-b980-996366a479d3
+
+	column 'Source.Name'
+		dataType: string
+		lineageTag: 0a618d64-7efc-404e-8925-e1c61f50fd11
+		summarizeBy: none
+		sourceColumn: Source.Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 1a5f7bb7-12d9-416a-846a-56df18f12268
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_response_target_min
+		dataType: int64
+		formatString: 0
+		lineageTag: f262e401-39cf-4587-a6f3-b21242c4793d
+		summarizeBy: none
+		sourceColumn: first_response_target_min
+
+		annotation SummarizationSetBy = Automatic
+
+	column resolution_target_hours
+		dataType: int64
+		formatString: 0
+		lineageTag: 169a616d-b08b-4001-b500-dfe7bae63c74
+		summarizeBy: none
+		sourceColumn: resolution_target_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SlaTargets = m
+		mode: import
+		source =
+				let
+				    Source = RawFiles,
+				    #"Filtered Rows" = Table.SelectRows(Source, each [Name] = "sla_targets.csv"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(#"Filtered Rows", each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (2)", each #"Transform File (2)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (2)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (2)", Table.ColumnNames(#"Transform File (2)"(#"Sample File (2)"))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table Column1",{{"Source.Name", type text}, {"category", type text}, {"first_response_target_min", Int64.Type}, {"resolution_target_hours", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

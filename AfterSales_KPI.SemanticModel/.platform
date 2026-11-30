@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "AfterSales_KPI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0d1c92cf-a35d-4385-83b9-8c84138c9e82"
+  }
+}

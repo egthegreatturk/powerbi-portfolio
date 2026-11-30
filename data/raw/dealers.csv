@@ -1,0 +1,25 @@
+dealer_id,dealer_name,city,region,service_bays,opened_on
+IST-01,Kadıköy Servis,İstanbul,Marmara,7,2021-02-01
+IST-02,Ataşehir Servis,İstanbul,Marmara,15,2022-10-01
+IST-03,Maslak Servis,İstanbul,Marmara,12,2021-12-01
+IST-04,Beylikdüzü Servis,İstanbul,Marmara,14,2015-10-01
+IST-05,Kartal Servis,İstanbul,Marmara,10,2012-02-01
+IST-06,Bakırköy Servis,İstanbul,Marmara,10,2021-11-01
+IST-07,Ümraniye Servis,İstanbul,Marmara,11,2013-06-01
+IST-08,Sarıyer Servis,İstanbul,Marmara,14,2019-09-01
+ANK-01,Çankaya Servis,Ankara,İç Anadolu,12,2016-05-01
+ANK-02,Yenimahalle Servis,Ankara,İç Anadolu,9,2010-11-01
+ANK-03,Etimesgut Servis,Ankara,İç Anadolu,13,2019-06-01
+ANK-04,Gölbaşı Servis,Ankara,İç Anadolu,10,2014-02-01
+IZM-01,Bornova Servis,İzmir,Ege,10,2009-07-01
+IZM-02,Karşıyaka Servis,İzmir,Ege,11,2020-10-01
+IZM-03,Çiğli Servis,İzmir,Ege,15,2021-07-01
+IZM-04,Gaziemir Servis,İzmir,Ege,12,2015-09-01
+BUR-01,Nilüfer Servis,Bursa,Marmara,11,2010-01-01
+BUR-02,Osmangazi Servis,Bursa,Marmara,16,2016-11-01
+BUR-03,Yıldırım Servis,Bursa,Marmara,7,2015-04-01
+KOC-01,İzmit Servis,Kocaeli,Marmara,14,2009-11-01
+KOC-02,Gebze Servis,Kocaeli,Marmara,13,2016-05-01
+ANT-01,Muratpaşa Servis,Antalya,Akdeniz,12,2018-05-01
+ANT-02,Konyaaltı Servis,Antalya,Akdeniz,12,2020-07-01
+ANT-03,Kepez Servis,Antalya,Akdeniz,10,2012-05-01

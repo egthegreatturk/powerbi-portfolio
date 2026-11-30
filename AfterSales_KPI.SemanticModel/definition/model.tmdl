@@ -1,0 +1,65 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Transform File from Dealers'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from Dealers\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from SlaTargets'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup 'Transform File from SlaTargets\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from KpiTargets'
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup 'Transform File from KpiTargets\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from ServiceVisits'
+
+	annotation PBI_QueryGroupOrder = 6
+
+queryGroup 'Transform File from ServiceVisits\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from Tickets'
+
+	annotation PBI_QueryGroupOrder = 8
+
+queryGroup 'Transform File from Tickets\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["DataFolder","RawFiles","Dealers","Sample File","Parameter1","Transform Sample File","Transform File","SlaTargets","Sample File (2)","Parameter2","Transform Sample File (2)","Transform File (2)","KpiTargets","Sample File (3)","Parameter3","Transform Sample File (3)","Transform File (3)","ServiceVisits","Sample File (4)","Parameter4","Transform Sample File (4)","Transform File (4)","Tickets","Sample File (5)","Parameter5","Transform Sample File (5)","Transform File (5)","RawFiles (2)"]
+
+ref table Dealers
+ref table SlaTargets
+ref table KpiTargets
+ref table ServiceVisits
+ref table Tickets
+ref table 'RawFiles (2)'
+ref table Date
+
+ref cultureInfo en-US
+
