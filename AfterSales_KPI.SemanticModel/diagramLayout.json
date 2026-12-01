@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 253.14285278320313,
+        "x": 256,
         "y": 0
       },
       "nodes": [
@@ -30,19 +30,6 @@
           "nodeLineageTag": "9d8afa51-b14b-45eb-8c3a-a6e3dc25106c",
           "size": {
             "height": 200,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 212,
-            "y": 420
-          },
-          "nodeIndex": "RawFiles (2)",
-          "nodeLineageTag": "2eb04ac7-e4cf-4cc4-95df-d83fb741de53",
-          "size": {
-            "height": 128,
             "width": 234
           },
           "zIndex": 0
@@ -95,6 +82,18 @@
           "nodeLineageTag": "4102d6b9-7813-4815-9b70-46bdde326af3",
           "size": {
             "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 212,
+            "y": 420
+          },
+          "nodeIndex": "SchemaCheck",
+          "size": {
+            "height": 128,
             "width": 234
           },
           "zIndex": 0

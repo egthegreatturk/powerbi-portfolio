@@ -23,7 +23,7 @@
                       "Entity": "ServiceVisits"
                     }
                   },
-                  "Property": "service_visits"
+                  "Property": "Service Visits"
                 }
               },
               "queryRef": "ServiceVisits.service_visits",
@@ -67,7 +67,7 @@
                     "Entity": "ServiceVisits"
                   }
                 },
-                "Property": "service_visits"
+                "Property": "Service Visits"
               }
             },
             "Right": {
@@ -79,7 +79,7 @@
                         "Entity": "ServiceVisits"
                       }
                     },
-                    "Property": "service_visits"
+                    "Property": "Service Visits"
                   }
                 },
                 "Scope": []
@@ -100,7 +100,7 @@
                 "Entity": "ServiceVisits"
               }
             },
-            "Property": "service_visits"
+            "Property": "Service Visits"
           }
         },
         "type": "Advanced"

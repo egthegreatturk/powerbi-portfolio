@@ -23,11 +23,11 @@
                       "Entity": "ServiceVisits"
                     }
                   },
-                  "Property": "on_time_pct"
+                  "Property": "Delivery %"
                 }
               },
               "queryRef": "ServiceVisits.on_time_pct",
-              "nativeQueryRef": "on_time_pct"
+              "nativeQueryRef": "Delivery %"
             }
           ]
         }
@@ -48,7 +48,7 @@
                     "Entity": "ServiceVisits"
                   }
                 },
-                "Property": "service_visits"
+                "Property": "Service Visits"
               }
             },
             "Right": {
@@ -60,7 +60,7 @@
                         "Entity": "ServiceVisits"
                       }
                     },
-                    "Property": "service_visits"
+                    "Property": "Service Visits"
                   }
                 },
                 "Scope": []

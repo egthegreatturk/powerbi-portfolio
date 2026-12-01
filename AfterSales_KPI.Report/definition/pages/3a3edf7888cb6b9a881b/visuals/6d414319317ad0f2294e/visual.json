@@ -23,11 +23,11 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "tickets_flagged"
+                  "Property": "Flagged Tickets"
                 }
               },
               "queryRef": "Tickets.tickets_flagged",
-              "nativeQueryRef": "tickets_flagged"
+              "nativeQueryRef": "Flagged Tickets"
             }
           ]
         }

@@ -4,7 +4,7 @@ table KpiTargets
 	measure 'Service CSAT Status' = ```
 			
 			VAR kpi_value = 
-			    [Service_CSAT_avg]
+			    [Service CSAT Average]
 			VAR kpi_target = 
 			    CALCULATE(
 			        SELECTEDVALUE(KpiTargets[target]), KpiTargets[kpi] = "Servis CSAT"
@@ -18,10 +18,10 @@ table KpiTargets
 			```
 		lineageTag: 3f86f11e-aa4b-4ed8-8436-1d026a951053
 
-	measure delivery_on_time_Status = ```
+	measure 'Delivery KPI Status' = ```
 			
 			VAR kpi_value = 
-			    [on_time_pct]
+			    [Delivery %]
 			VAR kpi_target = 
 			    CALCULATE(
 			        SELECTEDVALUE(KpiTargets[target]), KpiTargets[kpi] = "Zamanında Teslim %"
@@ -38,7 +38,7 @@ table KpiTargets
 	measure '30 day comeback Status' = ```
 			
 			VAR kpi_value = 
-			    [comeback_pct]
+			    [30 Day Comeback %]
 			VAR kpi_target = 
 			    CALCULATE(
 			        SELECTEDVALUE(KpiTargets[target]), KpiTargets[kpi] = "30 Gün Tekrar Geliş %"
@@ -55,7 +55,7 @@ table KpiTargets
 	measure 'First Response SLA Status' = ```
 			
 			VAR kpi_value = 
-			    [_sla_target_pct]
+			    [SLA Target %]
 			VAR kpi_target = 
 			    CALCULATE(
 			        SELECTEDVALUE(KpiTargets[target]), KpiTargets[kpi] = "İlk Yanıt SLA %"
@@ -72,7 +72,7 @@ table KpiTargets
 	measure 'Resolution Status' = ```
 			
 			VAR kpi_value = 
-			    [resolved_within_pct]
+			    [Resolved within Time %]
 			VAR kpi_target = 
 			    CALCULATE(
 			        SELECTEDVALUE(KpiTargets[target]), KpiTargets[kpi] = "Çözüm SLA %"
@@ -89,7 +89,7 @@ table KpiTargets
 	measure 'Call Center CSAT Status' = ```
 			
 			VAR kpi_value = 
-			    [CallCenter_CSAT_avg]
+			    [Call Center CSAT Average]
 			VAR kpi_target = 
 			    CALCULATE(
 			        SELECTEDVALUE(KpiTargets[target]), KpiTargets[kpi] = "Çağrı Merkezi CSAT"

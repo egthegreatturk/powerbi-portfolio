@@ -23,11 +23,11 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "_sla_target_pct"
+                  "Property": "SLA Target %"
                 }
               },
               "queryRef": "Tickets._sla_target_pct",
-              "nativeQueryRef": "_sla_target_pct"
+              "nativeQueryRef": "SLA Target %"
             }
           ]
         }
@@ -46,7 +46,7 @@
                 "Entity": "Tickets"
               }
             },
-            "Property": "_sla_target_pct"
+            "Property": "SLA Target %"
           }
         },
         "type": "Advanced"

@@ -51,11 +51,11 @@
                       "Entity": "KpiTargets"
                     }
                   },
-                  "Property": "delivery_on_time_Status"
+                  "Property": "Delivery KPI Status"
                 }
               },
               "queryRef": "KpiTargets.delivery_on_time_Status",
-              "nativeQueryRef": "delivery_on_time_Status"
+              "nativeQueryRef": "Delivery KPI Status"
             },
             {
               "field": {
@@ -158,7 +158,7 @@
                 "Entity": "KpiTargets"
               }
             },
-            "Property": "delivery_on_time_Status"
+            "Property": "Delivery KPI Status"
           }
         },
         "type": "Advanced"

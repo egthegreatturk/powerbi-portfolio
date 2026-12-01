@@ -23,11 +23,11 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "resolved_within_pct"
+                  "Property": "Resolved within Time %"
                 }
               },
               "queryRef": "Tickets.resolved_within_pct",
-              "nativeQueryRef": "resolved_within_pct"
+              "nativeQueryRef": "Resolved within Time %"
             }
           ]
         }

@@ -37,11 +37,11 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "resolved_tickets"
+                  "Property": "Resolved Tickets"
                 }
               },
               "queryRef": "Tickets.resolved_tickets",
-              "nativeQueryRef": "resolved_tickets"
+              "nativeQueryRef": "Resolved Tickets"
             }
           ]
         }
@@ -74,7 +74,7 @@
                 "Entity": "Tickets"
               }
             },
-            "Property": "resolved_tickets"
+            "Property": "Resolved Tickets"
           }
         },
         "type": "Advanced"

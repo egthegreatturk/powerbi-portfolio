@@ -23,11 +23,11 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "clean_tickets"
+                  "Property": "Clean Tickets"
                 }
               },
               "queryRef": "Tickets.clean_tickets",
-              "nativeQueryRef": "clean_tickets"
+              "nativeQueryRef": "Clean Tickets"
             }
           ]
         }
@@ -64,7 +64,7 @@
                 "Entity": "Tickets"
               }
             },
-            "Property": "clean_tickets"
+            "Property": "Clean Tickets"
           }
         },
         "type": "Advanced"

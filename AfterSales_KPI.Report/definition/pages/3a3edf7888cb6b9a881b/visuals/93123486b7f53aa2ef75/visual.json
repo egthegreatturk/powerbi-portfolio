@@ -23,11 +23,11 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "CallCenter_CSAT_avg"
+                  "Property": "Call Center CSAT Average"
                 }
               },
               "queryRef": "Tickets.CSAT_avg",
-              "nativeQueryRef": "CallCenter_CSAT_avg"
+              "nativeQueryRef": "Call Center CSAT Average"
             }
           ]
         }

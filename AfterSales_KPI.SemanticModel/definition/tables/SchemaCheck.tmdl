@@ -1,4 +1,4 @@
-table 'RawFiles (2)'
+table SchemaCheck
 	lineageTag: 2eb04ac7-e4cf-4cc4-95df-d83fb741de53
 
 	column columns
@@ -18,7 +18,7 @@ table 'RawFiles (2)'
 
 		annotation SummarizationSetBy = Automatic
 
-	partition 'RawFiles (2)' = m
+	partition SchemaCheck = m
 		mode: import
 		source =
 				let

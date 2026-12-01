@@ -51,14 +51,14 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["DataFolder","RawFiles","Dealers","Sample File","Parameter1","Transform Sample File","Transform File","SlaTargets","Sample File (2)","Parameter2","Transform Sample File (2)","Transform File (2)","KpiTargets","Sample File (3)","Parameter3","Transform Sample File (3)","Transform File (3)","ServiceVisits","Sample File (4)","Parameter4","Transform Sample File (4)","Transform File (4)","Tickets","Sample File (5)","Parameter5","Transform Sample File (5)","Transform File (5)","RawFiles (2)"]
+annotation PBI_QueryOrder = ["DataFolder","RawFiles","Dealers","Sample File","Parameter1","Transform Sample File","Transform File","SlaTargets","Sample File (2)","Parameter2","Transform Sample File (2)","Transform File (2)","KpiTargets","Sample File (3)","Parameter3","Transform Sample File (3)","Transform File (3)","ServiceVisits","Sample File (4)","Parameter4","Transform Sample File (4)","Transform File (4)","Tickets","Sample File (5)","Parameter5","Transform Sample File (5)","Transform File (5)","SchemaCheck"]
 
 ref table Dealers
 ref table SlaTargets
 ref table KpiTargets
 ref table ServiceVisits
 ref table Tickets
-ref table 'RawFiles (2)'
+ref table SchemaCheck
 ref table Date
 
 ref cultureInfo en-US

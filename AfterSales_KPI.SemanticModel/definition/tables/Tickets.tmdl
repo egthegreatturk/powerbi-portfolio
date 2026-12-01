@@ -1,7 +1,7 @@
 table Tickets
 	lineageTag: 1d43a194-4a35-4325-a923-0ceb1d67de13
 
-	measure clean_tickets = ```
+	measure 'Clean Tickets' = ```
 			
 			VAR _clean_rows = 
 			    COUNTROWS(
@@ -15,7 +15,7 @@ table Tickets
 		formatString: 0
 		lineageTag: e113841e-b733-4ed4-8b18-a8265fae85b7
 
-	measure tickets_flagged = ```
+	measure 'Flagged Tickets' = ```
 			
 			VAR _flagged_rows = 
 			    COUNTROWS(
@@ -29,7 +29,7 @@ table Tickets
 		formatString: 0
 		lineageTag: f42f4071-9e23-4a94-a6f9-effa5004fa35
 
-	measure _sla_target_pct = ```
+	measure 'SLA Target %' = ```
 			
 			VAR sla_within = 
 			    COUNTROWS(
@@ -39,12 +39,12 @@ table Tickets
 			        )
 			    )
 			RETURN
-			DIVIDE( sla_within, [clean_tickets])
+			DIVIDE( sla_within, [Clean Tickets])
 			```
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: b4a71b66-3ec1-49d3-a358-516dee7fb173
 
-	measure resolved_within_pct = ```
+	measure 'Resolved within Time %' = ```
 			
 			VAR _resolved_within = 
 			    COUNTROWS(
@@ -62,7 +62,7 @@ table Tickets
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: c7f9d948-bbd7-46b7-a390-152ef933c430
 
-	measure CallCenter_CSAT_avg =
+	measure 'Call Center CSAT Average' =
 			
 			VAR _avg_csat =
 			        CALCULATE(
@@ -73,7 +73,7 @@ table Tickets
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure resolved_tickets = ```
+	measure 'Resolved Tickets' = ```
 			
 			VAR _resolved_count = 
 			    CALCULATE(

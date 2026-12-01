@@ -1,7 +1,7 @@
 table ServiceVisits
 	lineageTag: 63833c3e-7b38-4f24-9d2c-30a8b57b178e
 
-	measure service_visits =
+	measure 'Service Visits' =
 			
 			VAR _visit_count =
 			    COUNTROWS(
@@ -15,7 +15,7 @@ table ServiceVisits
 		formatString: 0
 		lineageTag: 3f0c4fa1-112c-42ba-b37e-8e5e66ac6d65
 
-	measure Service_CSAT_avg =
+	measure 'Service CSAT Average' =
 			
 			VAR _service_csat =
 			    CALCULATE(
@@ -27,7 +27,7 @@ table ServiceVisits
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure on_time_pct =
+	measure 'Delivery %' =
 			
 			VAR on_time =
 			    COUNTROWS(
@@ -37,18 +37,18 @@ table ServiceVisits
 			        )
 			    )
 			RETURN
-			DIVIDE(on_time, ServiceVisits[service_visits])
+			DIVIDE(on_time, ServiceVisits[Service Visits])
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 57437c5c-3211-4a38-bb11-f9fed26a4140
 
-	measure comeback_pct =
+	measure '30 Day Comeback %' =
 			
 			VAR _comeback =
 			    CALCULATE(
 			        SUM(ServiceVisits[comeback_30d]), ISBLANK(ServiceVisits[dq_issue])
 			    )
 			RETURN
-			DIVIDE(_comeback, [service_visits])
+			DIVIDE(_comeback, [Service Visits])
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 0b2296a5-8094-4657-ade8-bacd89c2533f
 
