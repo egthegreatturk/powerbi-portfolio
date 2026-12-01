@@ -48,12 +48,18 @@ table Date
 		annotation SummarizationSetBy = Automatic
 
 	column 'Year Month'
+		dataType: dateTime
+		formatString: yyyy-mm
 		lineageTag: e446256e-c201-4e51-b245-22fd271ac576
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Year Month]
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	column 'Weekday No'
 		formatString: 0

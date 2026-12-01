@@ -103,6 +103,60 @@ table KpiTargets
 			```
 		lineageTag: d8eb8995-5120-46c7-8710-203b7ed6390e
 
+	measure 'Service CSAT Arrow' =
+			
+			SWITCH ( [Service CSAT Status],
+			    "green", UNICHAR ( 9650 ),
+			    "amber", UNICHAR ( 9679 ),
+			    "red",   UNICHAR ( 9660 )
+			)
+		lineageTag: 313eee89-bb5b-410f-bdbb-109d7e143d93
+
+	measure 'Comeback Arrow' =
+			
+			SWITCH ( [30 day comeback Status],
+			    "green", UNICHAR ( 9650 ),
+			    "amber", UNICHAR ( 9679 ),
+			    "red",   UNICHAR ( 9660 )
+			)
+		lineageTag: fac56490-a1da-47c1-8170-0e779cb93511
+
+	measure 'Delivery Arrow' =
+			
+			SWITCH ( [Delivery KPI Status],
+			    "green", UNICHAR ( 9650 ),
+			    "amber", UNICHAR ( 9679 ),
+			    "red",   UNICHAR ( 9660 )
+			)
+		lineageTag: bb5f2b9c-d870-454a-b75c-e82e465bc9bb
+
+	measure 'Resolution Arrow' =
+			
+			SWITCH ( [Resolution Status],
+			    "green", UNICHAR ( 9650 ),
+			    "amber", UNICHAR ( 9679 ),
+			    "red",   UNICHAR ( 9660 )
+			)
+		lineageTag: 0411a225-0a04-41dd-bbeb-82153a68172c
+
+	measure 'First Response Arrow' =
+			
+			SWITCH ( [First Response SLA Status],
+			    "green", UNICHAR ( 9650 ),
+			    "amber", UNICHAR ( 9679 ),
+			    "red",   UNICHAR ( 9660 )
+			)
+		lineageTag: fc6d0b2c-fc2b-4aa5-ad5d-310d0ad51a56
+
+	measure 'Call Center CSAT Arrow' =
+			
+			SWITCH ( [Call Center CSAT Status],
+			    "green", UNICHAR ( 9650 ),
+			    "amber", UNICHAR ( 9679 ),
+			    "red",   UNICHAR ( 9660 )
+			)
+		lineageTag: 53e1b13a-abec-4f10-99a8-4b8400f00d46
+
 	column 'Source.Name'
 		dataType: string
 		lineageTag: 1ab8c4e3-b1df-461b-b8c2-f86db580fa47
