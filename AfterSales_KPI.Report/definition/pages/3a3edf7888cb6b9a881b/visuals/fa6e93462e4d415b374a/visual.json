@@ -71,6 +71,20 @@
         },
         "type": "Advanced",
         "howCreated": "User"
+      },
+      {
+        "name": "af7e934c60231a519b22",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ServiceVisits"
+              }
+            },
+            "Property": "comeback_pct"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

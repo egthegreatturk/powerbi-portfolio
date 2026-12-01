@@ -1,0 +1,54 @@
+{
+  "name": "After-Sales KPI",
+  "dataColors": ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
+  "good": "#0aac23",
+  "neutral": "#fbb315",
+  "bad": "#dc3c3d",
+  "maximum": "#1757ac",
+  "center": "#efefef",
+  "minimum": "#ec4647",
+  "null": "#9c9c9c",
+  "firstLevelElements": "#191919",
+  "secondLevelElements": "#666666",
+  "thirdLevelElements": "#efefef",
+  "fourthLevelElements": "#9c9c9c",
+  "background": "#ffffff",
+  "secondaryBackground": "#f4f5f7",
+  "tableAccent": "#257de0",
+  "textClasses": {
+    "callout": { "fontSize": 26, "fontFace": "Segoe UI Semibold", "color": "#191919" },
+    "title":   { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#191919" },
+    "header":  { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#191919" },
+    "label":   { "fontSize": 10, "fontFace": "Segoe UI", "color": "#666666" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#ffffff" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#e3e5e8" } }, "radius": 8 }],
+        "dropShadow": [{ "show": false }],
+        "padding": [{ "top": 12, "bottom": 12, "left": 12, "right": 12 }],
+        "title": [{ "show": true, "fontFamily": "Segoe UI Semibold", "fontSize": 12, "fontColor": { "solid": { "color": "#191919" } } }],
+        "valueAxis": [{ "gridlineShow": true, "gridlineColor": { "solid": { "color": "#efefef" } }, "gridlineThickness": 1, "showAxisTitle": false }],
+        "categoryAxis": [{ "gridlineShow": false, "showAxisTitle": false }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#f4f5f7" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#f4f5f7" } }, "transparency": 0 }]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "lineStyles": [{ "strokeWidth": 2 }]
+      }
+    },
+    "textbox": {
+      "*": {
+        "background": [{ "show": false }],
+        "border": [{ "show": false }]
+      }
+    }
+  }
+}

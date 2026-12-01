@@ -71,6 +71,20 @@
         },
         "type": "Advanced",
         "howCreated": "User"
+      },
+      {
+        "name": "a48450ca62373b842890",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ServiceVisits"
+              }
+            },
+            "Property": "Service_CSAT_avg"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

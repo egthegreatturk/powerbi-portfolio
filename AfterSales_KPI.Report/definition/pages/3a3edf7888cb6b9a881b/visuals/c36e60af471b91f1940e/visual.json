@@ -1,0 +1,224 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c36e60af471b91f1940e",
+  "position": {
+    "x": 260.69275354280484,
+    "y": 114.15957181286225,
+    "z": 9002,
+    "height": 323.73609917080341,
+    "width": 1085.3678693252725,
+    "tabOrder": 9002
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KpiTargets"
+                    }
+                  },
+                  "Property": "kpi"
+                }
+              },
+              "queryRef": "KpiTargets.kpi",
+              "nativeQueryRef": "kpi"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KpiTargets"
+                    }
+                  },
+                  "Property": "Service CSAT Status"
+                }
+              },
+              "queryRef": "KpiTargets.KPI Status",
+              "nativeQueryRef": "Service CSAT Status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KpiTargets"
+                    }
+                  },
+                  "Property": "delivery_on_time_Status"
+                }
+              },
+              "queryRef": "KpiTargets.delivery_on_time_Status",
+              "nativeQueryRef": "delivery_on_time_Status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KpiTargets"
+                    }
+                  },
+                  "Property": "30 day comeback Status"
+                }
+              },
+              "queryRef": "KpiTargets.30 day comeback Status",
+              "nativeQueryRef": "30 day comeback Status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KpiTargets"
+                    }
+                  },
+                  "Property": "First Response SLA Status"
+                }
+              },
+              "queryRef": "KpiTargets.First Response SLA Status",
+              "nativeQueryRef": "First Response SLA Status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KpiTargets"
+                    }
+                  },
+                  "Property": "Resolution Status"
+                }
+              },
+              "queryRef": "KpiTargets.Resolution Status",
+              "nativeQueryRef": "Resolution Status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KpiTargets"
+                    }
+                  },
+                  "Property": "Call Center CSAT Status"
+                }
+              },
+              "queryRef": "KpiTargets.Call Center CSAT Status",
+              "nativeQueryRef": "Call Center CSAT Status"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c8cf6ed540747430f431",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KpiTargets"
+              }
+            },
+            "Property": "kpi"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "63720d0c8a300ad6f5ca",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KpiTargets"
+              }
+            },
+            "Property": "Service CSAT Status"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "41562b4a9aa00dbcbc15",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KpiTargets"
+              }
+            },
+            "Property": "delivery_on_time_Status"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "496310f93ad78b562fad",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KpiTargets"
+              }
+            },
+            "Property": "30 day comeback Status"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6068382b55c631464c07",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KpiTargets"
+              }
+            },
+            "Property": "First Response SLA Status"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1634683ab531289e645d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KpiTargets"
+              }
+            },
+            "Property": "Resolution Status"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f44584d9083c93e507e4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KpiTargets"
+              }
+            },
+            "Property": "Call Center CSAT Status"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

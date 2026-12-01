@@ -1,6 +1,108 @@
 table KpiTargets
 	lineageTag: 9d8afa51-b14b-45eb-8c3a-a6e3dc25106c
 
+	measure 'Service CSAT Status' = ```
+			
+			VAR kpi_value = 
+			    [Service_CSAT_avg]
+			VAR kpi_target = 
+			    CALCULATE(
+			        SELECTEDVALUE(KpiTargets[target]), KpiTargets[kpi] = "Servis CSAT"
+			    )
+			VAR kpi_threshold = 
+			    CALCULATE(
+			        SELECTEDVALUE(KpiTargets[amber_threshold]), KpiTargets[kpi] = "Servis CSAT"
+			    )
+			RETURN
+			SWITCH(TRUE(), kpi_value >= kpi_target, "green", kpi_value >= kpi_threshold, "amber", "red")
+			```
+		lineageTag: 3f86f11e-aa4b-4ed8-8436-1d026a951053
+
+	measure delivery_on_time_Status = ```
+			
+			VAR kpi_value = 
+			    [on_time_pct]
+			VAR kpi_target = 
+			    CALCULATE(
+			        SELECTEDVALUE(KpiTargets[target]), KpiTargets[kpi] = "Zamanında Teslim %"
+			    )
+			VAR kpi_threshold = 
+			    CALCULATE(
+			        SELECTEDVALUE(KpiTargets[amber_threshold]), KpiTargets[kpi] = "Zamanında Teslim %"
+			    )
+			RETURN
+			SWITCH(TRUE(), ROUND(kpi_value,2) >= kpi_target, "green", kpi_value >= kpi_threshold, "amber", "red")
+			```
+		lineageTag: 89966504-ac16-4edc-83a3-b408d487cb3a
+
+	measure '30 day comeback Status' = ```
+			
+			VAR kpi_value = 
+			    [comeback_pct]
+			VAR kpi_target = 
+			    CALCULATE(
+			        SELECTEDVALUE(KpiTargets[target]), KpiTargets[kpi] = "30 Gün Tekrar Geliş %"
+			    )
+			VAR kpi_threshold = 
+			    CALCULATE(
+			        SELECTEDVALUE(KpiTargets[amber_threshold]), KpiTargets[kpi] = "30 Gün Tekrar Geliş %"
+			    )
+			RETURN
+			SWITCH(TRUE(), ROUND(kpi_value,2) <= kpi_target, "green", kpi_value <= kpi_threshold, "amber", "red")
+			```
+		lineageTag: 219faf5a-4c92-40f2-a461-ba0483422da5
+
+	measure 'First Response SLA Status' = ```
+			
+			VAR kpi_value = 
+			    [_sla_target_pct]
+			VAR kpi_target = 
+			    CALCULATE(
+			        SELECTEDVALUE(KpiTargets[target]), KpiTargets[kpi] = "İlk Yanıt SLA %"
+			    )
+			VAR kpi_threshold = 
+			    CALCULATE(
+			        SELECTEDVALUE(KpiTargets[amber_threshold]), KpiTargets[kpi] = "İlk Yanıt SLA %"
+			    )
+			RETURN
+			SWITCH(TRUE(), ROUND(kpi_value,2) >= kpi_target, "green", kpi_value >= kpi_threshold, "amber", "red")
+			```
+		lineageTag: cd82293d-95be-45a7-b4d4-0b1533d378d4
+
+	measure 'Resolution Status' = ```
+			
+			VAR kpi_value = 
+			    [resolved_within_pct]
+			VAR kpi_target = 
+			    CALCULATE(
+			        SELECTEDVALUE(KpiTargets[target]), KpiTargets[kpi] = "Çözüm SLA %"
+			    )
+			VAR kpi_threshold = 
+			    CALCULATE(
+			        SELECTEDVALUE(KpiTargets[amber_threshold]), KpiTargets[kpi] = "Çözüm SLA %"
+			    )
+			RETURN
+			SWITCH(TRUE(), ROUND(kpi_value,2) >= kpi_target, "green", kpi_value >= kpi_threshold, "amber", "red")
+			```
+		lineageTag: e57eacf1-7da9-41ca-9490-9747c879adfb
+
+	measure 'Call Center CSAT Status' = ```
+			
+			VAR kpi_value = 
+			    [CallCenter_CSAT_avg]
+			VAR kpi_target = 
+			    CALCULATE(
+			        SELECTEDVALUE(KpiTargets[target]), KpiTargets[kpi] = "Çağrı Merkezi CSAT"
+			    )
+			VAR kpi_threshold = 
+			    CALCULATE(
+			        SELECTEDVALUE(KpiTargets[amber_threshold]), KpiTargets[kpi] = "Çağrı Merkezi CSAT"
+			    )
+			RETURN
+			SWITCH(TRUE(), kpi_value >= kpi_target, "green", kpi_value >= kpi_threshold, "amber", "red")
+			```
+		lineageTag: d8eb8995-5120-46c7-8710-203b7ed6390e
+
 	column 'Source.Name'
 		dataType: string
 		lineageTag: 1ab8c4e3-b1df-461b-b8c2-f86db580fa47
