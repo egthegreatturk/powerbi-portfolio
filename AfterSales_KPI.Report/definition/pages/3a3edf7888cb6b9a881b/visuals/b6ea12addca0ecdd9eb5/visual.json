@@ -2,12 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b6ea12addca0ecdd9eb5",
   "position": {
-    "x": 224.10483298996925,
-    "y": 265.60572798811171,
+    "x": 357.54370962814994,
+    "y": 403.02841292608923,
     "z": 12000,
     "height": 246.9303252389476,
-    "width": 338.232294234861,
-    "tabOrder": 12000
+    "width": 338.232294234861
   },
   "visual": {
     "visualType": "cardVisual",
@@ -27,7 +26,8 @@
                 }
               },
               "queryRef": "Tickets.SLA Target %",
-              "nativeQueryRef": "SLA Target %"
+              "nativeQueryRef": "First Response SLA",
+              "displayName": "First Response SLA"
             }
           ]
         },
@@ -562,6 +562,7 @@
     },
     "drillFilterOtherVisuals": true
   },
+  "parentGroupName": "54570c21ea00f86b1fdf",
   "filterConfig": {
     "filters": [
       {

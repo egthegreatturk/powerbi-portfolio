@@ -3558,6 +3558,16 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.475
 			          }
+			        },
+			        {
+			          "Service CSAT": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -3594,6 +3604,16 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.727
 			          }
+			        },
+			        {
+			          "On-Time Delivery": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -3629,6 +3649,16 @@ cultureInfo en-US
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "30-Day Comeback": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -5198,6 +5228,16 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.591
 			          }
+			        },
+			        {
+			          "First Response SLA": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -5283,6 +5323,16 @@ cultureInfo en-US
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.748
+			          }
+			        },
+			        {
+			          "Resolution SLA": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -5411,6 +5461,16 @@ cultureInfo en-US
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.468
+			          }
+			        },
+			        {
+			          "Call Center CSAT": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -6126,7 +6186,8 @@ cultureInfo en-US
 			            "Weight": 0.6
 			          }
 			        }
-			      ]
+			      ],
+			      "SemanticType": "Time"
 			    },
 			    "date.weekday_no": {
 			      "Definition": {
@@ -6317,9 +6378,1161 @@ cultureInfo en-US
 			          }
 			        }
 			      ]
+			    },
+			    "kpi_target.service_CSAT_arrow": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "KpiTargets",
+			          "ConceptualProperty": "Service CSAT Arrow"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "service CSAT arrow": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "arrow": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "CSAT arrow": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "maintenance csat arrow": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "examination csat arrow": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "svc csat arrow": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "package csat arrow": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "repair csat arrow": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "benefit csat arrow": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "servicing csat arrow": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "service csat missile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "csat missile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "service csat projectile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        }
+			      ]
+			    },
+			    "kpi_target.comeback_arrow": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "KpiTargets",
+			          "ConceptualProperty": "Comeback Arrow"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "comeback arrow": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "arrow": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "comeback missile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "missile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "comeback projectile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "comeback dart": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "comeback barb": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "comeback shaft": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "comeback bolt": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "projectile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "dart": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "barb": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "kpi_target.delivery_arrow": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "KpiTargets",
+			          "ConceptualProperty": "Delivery Arrow"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "delivery arrow": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "arrow": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "delivery missile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "missile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "delivery projectile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "delivery dart": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "delivery barb": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "delivery shaft": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "delivery bolt": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "projectile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "dart": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "barb": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "kpi_target.resolution_arrow": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "KpiTargets",
+			          "ConceptualProperty": "Resolution Arrow"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "resolution arrow": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "arrow": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "resolution missile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "missile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "resolution projectile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "resolution dart": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "resolution barb": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "resolution shaft": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "resolution bolt": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "projectile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "dart": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "barb": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "kpi_target.first_response_arrow": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "KpiTargets",
+			          "ConceptualProperty": "First Response Arrow"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "first response arrow": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "arrow": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "response arrow": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "first response missile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "response missile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "first response projectile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "first response dart": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "first response barb": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "first response shaft": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "first response bolt": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "missile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "response projectile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "response dart": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "kpi_target.call_center_CSAT_arrow": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "KpiTargets",
+			          "ConceptualProperty": "Call Center CSAT Arrow"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "call center CSAT arrow": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "arrow": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "CSAT arrow": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "center CSAT arrow": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "call center csat missile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "center csat missile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "csat missile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "call center csat projectile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "call center csat dart": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "call center csat barb": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "call center csat shaft": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "call center csat bolt": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "center csat projectile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "center csat dart": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
+			    "kpi_target_has_call_center_CSAT_arrow": {
+			      "Binding": {
+			        "ConceptualEntity": "KpiTargets"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kpi_target": {
+			          "Target": {
+			            "Entity": "kpi_target"
+			          }
+			        },
+			        "kpi_target.call_center_CSAT_arrow": {
+			          "Target": {
+			            "Entity": "kpi_target.call_center_CSAT_arrow"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kpi_target"
+			            },
+			            "Object": {
+			              "Role": "kpi_target.call_center_CSAT_arrow"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kpi_targets_have_call_center_CSAT_arrow"
+			        }
+			      ]
+			    },
+			    "ticket_has_kpi_target_first_response_arrow": {
+			      "Binding": {
+			        "ConceptualEntity": "Tickets"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ticket": {
+			          "Target": {
+			            "Entity": "ticket"
+			          }
+			        },
+			        "kpi_target.first_response_arrow": {
+			          "Target": {
+			            "Entity": "kpi_target.first_response_arrow"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ticket"
+			            },
+			            "Object": {
+			              "Role": "kpi_target.first_response_arrow"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tickets_have_first_response_arrow"
+			        }
+			      ]
+			    },
+			    "kpi_target_has_first_response_arrow": {
+			      "Binding": {
+			        "ConceptualEntity": "KpiTargets"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kpi_target": {
+			          "Target": {
+			            "Entity": "kpi_target"
+			          }
+			        },
+			        "kpi_target.first_response_arrow": {
+			          "Target": {
+			            "Entity": "kpi_target.first_response_arrow"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kpi_target"
+			            },
+			            "Object": {
+			              "Role": "kpi_target.first_response_arrow"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kpi_targets_have_first_response_arrow"
+			        }
+			      ]
+			    },
+			    "ticket_has_kpi_target_resolution_arrow": {
+			      "Binding": {
+			        "ConceptualEntity": "Tickets"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "ticket": {
+			          "Target": {
+			            "Entity": "ticket"
+			          }
+			        },
+			        "kpi_target.resolution_arrow": {
+			          "Target": {
+			            "Entity": "kpi_target.resolution_arrow"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "ticket"
+			            },
+			            "Object": {
+			              "Role": "kpi_target.resolution_arrow"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "tickets_have_resolution_arrow"
+			        }
+			      ]
+			    },
+			    "kpi_target_has_resolution_arrow": {
+			      "Binding": {
+			        "ConceptualEntity": "KpiTargets"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kpi_target": {
+			          "Target": {
+			            "Entity": "kpi_target"
+			          }
+			        },
+			        "kpi_target.resolution_arrow": {
+			          "Target": {
+			            "Entity": "kpi_target.resolution_arrow"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kpi_target"
+			            },
+			            "Object": {
+			              "Role": "kpi_target.resolution_arrow"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kpi_targets_have_resolution_arrow"
+			        }
+			      ]
+			    },
+			    "service_visit_has_kpi_target_delivery_arrow": {
+			      "Binding": {
+			        "ConceptualEntity": "ServiceVisits"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "service_visit": {
+			          "Target": {
+			            "Entity": "service_visit"
+			          }
+			        },
+			        "kpi_target.delivery_arrow": {
+			          "Target": {
+			            "Entity": "kpi_target.delivery_arrow"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "service_visit"
+			            },
+			            "Object": {
+			              "Role": "kpi_target.delivery_arrow"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "service_visits_have_delivery_arrow"
+			        }
+			      ]
+			    },
+			    "kpi_target_has_delivery_arrow": {
+			      "Binding": {
+			        "ConceptualEntity": "KpiTargets"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kpi_target": {
+			          "Target": {
+			            "Entity": "kpi_target"
+			          }
+			        },
+			        "kpi_target.delivery_arrow": {
+			          "Target": {
+			            "Entity": "kpi_target.delivery_arrow"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kpi_target"
+			            },
+			            "Object": {
+			              "Role": "kpi_target.delivery_arrow"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kpi_targets_have_delivery_arrow"
+			        }
+			      ]
+			    },
+			    "service_visit_has_kpi_target_comeback_arrow": {
+			      "Binding": {
+			        "ConceptualEntity": "ServiceVisits"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "service_visit": {
+			          "Target": {
+			            "Entity": "service_visit"
+			          }
+			        },
+			        "kpi_target.comeback_arrow": {
+			          "Target": {
+			            "Entity": "kpi_target.comeback_arrow"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "service_visit"
+			            },
+			            "Object": {
+			              "Role": "kpi_target.comeback_arrow"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "service_visits_have_comeback_arrow"
+			        }
+			      ]
+			    },
+			    "kpi_target_has_comeback_arrow": {
+			      "Binding": {
+			        "ConceptualEntity": "KpiTargets"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kpi_target": {
+			          "Target": {
+			            "Entity": "kpi_target"
+			          }
+			        },
+			        "kpi_target.comeback_arrow": {
+			          "Target": {
+			            "Entity": "kpi_target.comeback_arrow"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kpi_target"
+			            },
+			            "Object": {
+			              "Role": "kpi_target.comeback_arrow"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kpi_targets_have_comeback_arrow"
+			        }
+			      ]
+			    },
+			    "service_visit_has_kpi_target_service_CSAT_arrow": {
+			      "Binding": {
+			        "ConceptualEntity": "ServiceVisits"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "service_visit": {
+			          "Target": {
+			            "Entity": "service_visit"
+			          }
+			        },
+			        "kpi_target.service_CSAT_arrow": {
+			          "Target": {
+			            "Entity": "kpi_target.service_CSAT_arrow"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "service_visit"
+			            },
+			            "Object": {
+			              "Role": "kpi_target.service_CSAT_arrow"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "service_visits_have_service_CSAT_arrow"
+			        }
+			      ]
+			    },
+			    "kpi_target_has_service_CSAT_arrow": {
+			      "Binding": {
+			        "ConceptualEntity": "KpiTargets"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kpi_target": {
+			          "Target": {
+			            "Entity": "kpi_target"
+			          }
+			        },
+			        "kpi_target.service_CSAT_arrow": {
+			          "Target": {
+			            "Entity": "kpi_target.service_CSAT_arrow"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kpi_target"
+			            },
+			            "Object": {
+			              "Role": "kpi_target.service_CSAT_arrow"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kpi_targets_have_service_CSAT_arrow"
+			        }
+			      ]
+			    },
+			    "date_has_has_data": {
+			      "Binding": {
+			        "ConceptualEntity": "Date"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "date": {
+			          "Target": {
+			            "Entity": "date"
+			          }
+			        },
+			        "date.has_data": {
+			          "Target": {
+			            "Entity": "date.has_data"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "date"
+			            },
+			            "Object": {
+			              "Role": "date.has_data"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dates_have_has_data"
+			        }
+			      ]
+			    },
 			    "date_has_is_weekend": {
 			      "Binding": {
 			        "ConceptualEntity": "Date"
@@ -9502,20 +10715,20 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "date_has_has_data": {
+			    "ticket_has_kpi_target_call_center_CSAT_arrow": {
 			      "Binding": {
-			        "ConceptualEntity": "Date"
+			        "ConceptualEntity": "Tickets"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "date": {
+			        "ticket": {
 			          "Target": {
-			            "Entity": "date"
+			            "Entity": "ticket"
 			          }
 			        },
-			        "date.has_data": {
+			        "kpi_target.call_center_CSAT_arrow": {
 			          "Target": {
-			            "Entity": "date.has_data"
+			            "Entity": "kpi_target.call_center_CSAT_arrow"
 			          }
 			        }
 			      },
@@ -9523,15 +10736,15 @@ cultureInfo en-US
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "date"
+			              "Role": "ticket"
 			            },
 			            "Object": {
-			              "Role": "date.has_data"
+			              "Role": "kpi_target.call_center_CSAT_arrow"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "dates_have_has_data"
+			          "ID": "tickets_have_call_center_CSAT_arrow"
 			        }
 			      ]
 			    },

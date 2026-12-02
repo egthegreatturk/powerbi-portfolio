@@ -2,12 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "551694bfd4a87f55db78",
   "position": {
-    "x": 898.49437670978421,
-    "y": 18.675402749164103,
+    "x": 695.538026002469,
+    "y": 154.79902503931751,
     "z": 10000,
     "height": 246.9303252389476,
-    "width": 338.232294234861,
-    "tabOrder": 10000
+    "width": 338.232294234861
   },
   "visual": {
     "visualType": "cardVisual",
@@ -27,7 +26,8 @@
                 }
               },
               "queryRef": "ServiceVisits.Delivery %",
-              "nativeQueryRef": "Delivery %"
+              "nativeQueryRef": "On-Time Delivery",
+              "displayName": "On-Time Delivery"
             }
           ]
         },
@@ -562,6 +562,7 @@
     },
     "drillFilterOtherVisuals": true
   },
+  "parentGroupName": "54570c21ea00f86b1fdf",
   "filterConfig": {
     "filters": [
       {

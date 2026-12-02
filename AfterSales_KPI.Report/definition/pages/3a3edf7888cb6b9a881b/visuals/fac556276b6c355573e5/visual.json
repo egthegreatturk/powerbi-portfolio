@@ -2,12 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "fac556276b6c355573e5",
   "position": {
-    "x": 562.33712722483028,
-    "y": 265.60572798811171,
+    "x": 695.62311110033522,
+    "y": 403.02841292608923,
     "z": 13000,
     "height": 246.9303252389476,
-    "width": 338.232294234861,
-    "tabOrder": 13000
+    "width": 338.232294234861
   },
   "visual": {
     "visualType": "cardVisual",
@@ -27,7 +26,8 @@
                 }
               },
               "queryRef": "Tickets.Resolved within Time %",
-              "nativeQueryRef": "Resolved within Time %"
+              "nativeQueryRef": "Resolution SLA",
+              "displayName": "Resolution SLA"
             }
           ]
         },
@@ -562,6 +562,7 @@
     },
     "drillFilterOtherVisuals": true
   },
+  "parentGroupName": "54570c21ea00f86b1fdf",
   "filterConfig": {
     "filters": [
       {
@@ -617,34 +618,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "d3150a573af3a30b97af",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Date"
-              }
-            },
-            "Property": "Year Month"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "de26136d3b8b3713f3b3",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Tickets"
-              }
-            },
-            "Property": "Resolved within Time %"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

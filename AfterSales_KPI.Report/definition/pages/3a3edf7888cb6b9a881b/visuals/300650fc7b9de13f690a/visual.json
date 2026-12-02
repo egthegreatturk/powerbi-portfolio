@@ -2,12 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "300650fc7b9de13f690a",
   "position": {
-    "x": 222.02978824006215,
-    "y": 20.750447499071228,
+    "x": 20.947112548386485,
+    "y": 401.54560853366729,
     "z": 8000,
     "height": 246.9303252389476,
-    "width": 338.232294234861,
-    "tabOrder": 8000
+    "width": 338.232294234861
   },
   "visual": {
     "visualType": "cardVisual",
@@ -27,7 +26,8 @@
                 }
               },
               "queryRef": "Tickets.Call Center CSAT Average",
-              "nativeQueryRef": "Call Center CSAT Average"
+              "nativeQueryRef": "Call Center CSAT",
+              "displayName": "Call Center CSAT"
             }
           ]
         },
@@ -404,7 +404,7 @@
             "valueFontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "40D"
                 }
               }
             }
@@ -819,6 +819,7 @@
     },
     "drillFilterOtherVisuals": true
   },
+  "parentGroupName": "54570c21ea00f86b1fdf",
   "filterConfig": {
     "filters": [
       {

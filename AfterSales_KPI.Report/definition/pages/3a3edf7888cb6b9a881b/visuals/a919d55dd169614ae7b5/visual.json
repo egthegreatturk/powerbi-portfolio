@@ -2,12 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "a919d55dd169614ae7b5",
   "position": {
-    "x": 1236.7266709446451,
-    "y": 18.675402749164103,
+    "x": 20.947112548386485,
+    "y": 155.40007939163766,
     "z": 11000,
-    "height": 246.9303252389476,
-    "width": 338.232294234861,
-    "tabOrder": 11000
+    "height": 246.14552914202966,
+    "width": 338.07940147218534
   },
   "visual": {
     "visualType": "cardVisual",
@@ -27,7 +26,8 @@
                 }
               },
               "queryRef": "ServiceVisits.Service CSAT Average",
-              "nativeQueryRef": "Service CSAT Average"
+              "nativeQueryRef": "Service CSAT",
+              "displayName": "Service CSAT"
             }
           ]
         },
@@ -562,6 +562,7 @@
     },
     "drillFilterOtherVisuals": true
   },
+  "parentGroupName": "54570c21ea00f86b1fdf",
   "filterConfig": {
     "filters": [
       {

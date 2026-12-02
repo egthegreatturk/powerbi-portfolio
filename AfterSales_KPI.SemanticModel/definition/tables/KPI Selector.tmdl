@@ -1,0 +1,74 @@
+table 'KPI Selector'
+	lineageTag: a7d11bbf-36ee-43d6-a4b9-beba75378ab0
+
+	measure 'Selected KPI Target' = ```
+			
+			VAR _key = 
+			    SELECTEDVALUE('KPI Selector'[kpi_key])
+			VAR _key_selected =
+			    CALCULATE(
+			        SELECTEDVALUE(KpiTargets[target]), KpiTargets[kpi] = _key
+			    )
+			RETURN
+			_key_selected
+			```
+		lineageTag: fdb0c275-75d6-44d2-b056-809d902175a3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'KPI Selector'
+		lineageTag: 1fdd209f-5c83-4f31-8467-6daf3f0af05c
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'KPI Selector Order'
+
+		relatedColumnDetails
+			groupByColumn: 'KPI Selector Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KPI Selector Fields'
+		isHidden
+		lineageTag: db005bc3-ee1a-4909-8cd6-82460a4ff542
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'KPI Selector Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'KPI Selector Order'
+		isHidden
+		formatString: 0
+		lineageTag: 67cf3ec4-b0e8-417a-b36e-3507f07dea38
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column kpi_key
+		lineageTag: dd18890d-b92f-4bae-b0fe-8102b2f9710a
+		summarizeBy: none
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'KPI Selector' = calculated
+		mode: import
+		source =
+				{
+				    ("Service CSAT", NAMEOF('ServiceVisits'[Service CSAT Average]), 0, "Servis CSAT"),
+				    ("30-Day Comeback", NAMEOF('ServiceVisits'[30 Day Comeback %]), 1, "30 Gün Tekrar Geliş %"),
+				    ("On-Time Delivery", NAMEOF('ServiceVisits'[Delivery %]), 2, "Zamanında Teslim %"),
+				    ("Call Center CSAT", NAMEOF('Tickets'[Call Center CSAT Average]), 3, "Çağrı Merkezi CSAT"),
+				    ("First Response SLA", NAMEOF('Tickets'[SLA Target %]), 4, "İlk Yanıt SLA %"),
+				    ("Resolution SLA %", NAMEOF('Tickets'[Resolved within Time %]), 5, "Çözüm SLA %")
+				}
+
+	annotation PBI_Id = 04be7758c3c04920bd1a2defc46d348b
+

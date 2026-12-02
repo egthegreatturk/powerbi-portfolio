@@ -2,12 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "874a667e70cfb52644da",
   "position": {
-    "x": 560.2620824749232,
-    "y": 20.750447499071228,
+    "x": 357.305731767608,
+    "y": 156.87406978922462,
     "z": 9000,
     "height": 244.8552804890405,
-    "width": 338.232294234861,
-    "tabOrder": 9000
+    "width": 338.232294234861
   },
   "visual": {
     "visualType": "cardVisual",
@@ -27,7 +26,8 @@
                 }
               },
               "queryRef": "ServiceVisits.30 Day Comeback %",
-              "nativeQueryRef": "30 Day Comeback %"
+              "nativeQueryRef": "30-Day Comeback",
+              "displayName": "30-Day Comeback"
             }
           ]
         },
@@ -696,6 +696,7 @@
     },
     "drillFilterOtherVisuals": true
   },
+  "parentGroupName": "54570c21ea00f86b1fdf",
   "filterConfig": {
     "filters": [
       {

@@ -60,6 +60,7 @@ ref table ServiceVisits
 ref table Tickets
 ref table SchemaCheck
 ref table Date
+ref table 'KPI Selector'
 
 ref cultureInfo en-US
 
