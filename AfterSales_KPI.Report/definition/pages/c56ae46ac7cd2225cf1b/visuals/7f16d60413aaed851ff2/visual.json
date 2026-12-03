@@ -1,0 +1,294 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7f16d60413aaed851ff2",
+  "position": {
+    "x": 969.5044233062481,
+    "y": 0,
+    "z": 5002,
+    "height": 393.59494162345044,
+    "width": 950.76180703846467,
+    "tabOrder": 5002
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dealers"
+                    }
+                  },
+                  "Property": "city"
+                }
+              },
+              "queryRef": "Dealers.city",
+              "nativeQueryRef": "city",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dealers"
+                    }
+                  },
+                  "Property": "dealer_name"
+                }
+              },
+              "queryRef": "Dealers.dealer_name",
+              "nativeQueryRef": "dealer_name",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ServiceVisits"
+                    }
+                  },
+                  "Property": "Delivery %"
+                }
+              },
+              "queryRef": "ServiceVisits.Delivery %",
+              "nativeQueryRef": "Delivery %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ServiceVisits"
+                    }
+                  },
+                  "Property": "Service CSAT Average"
+                }
+              },
+              "queryRef": "ServiceVisits.Service CSAT Average",
+              "nativeQueryRef": "Service CSAT Average"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ServiceVisits"
+                    }
+                  },
+                  "Property": "30 Day Comeback %"
+                }
+              },
+              "queryRef": "ServiceVisits.30 Day Comeback %",
+              "nativeQueryRef": "30 Day Comeback %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tickets"
+                    }
+                  },
+                  "Property": "Call Center CSAT Average"
+                }
+              },
+              "queryRef": "Tickets.Call Center CSAT Average",
+              "nativeQueryRef": "Call Center CSAT Average"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tickets"
+                    }
+                  },
+                  "Property": "SLA Target %"
+                }
+              },
+              "queryRef": "Tickets.SLA Target %",
+              "nativeQueryRef": "SLA Target %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tickets"
+                    }
+                  },
+                  "Property": "Resolved within Time %"
+                }
+              },
+              "queryRef": "Tickets.Resolved within Time %",
+              "nativeQueryRef": "Resolved within Time %"
+            }
+          ]
+        }
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "Dealers.city"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dealers"
+                    }
+                  },
+                  "Property": "city"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "Dealers.dealer_name"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f40b91bdc5f1954a4435",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dealers"
+              }
+            },
+            "Property": "dealer_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d489953d5479b0bf50f3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ServiceVisits"
+              }
+            },
+            "Property": "Delivery %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7d8c6b2ce772de2fb847",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ServiceVisits"
+              }
+            },
+            "Property": "Service CSAT Average"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6409d8cd49c009031353",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ServiceVisits"
+              }
+            },
+            "Property": "30 Day Comeback %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "94f4110f1231f917e04f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tickets"
+              }
+            },
+            "Property": "Call Center CSAT Average"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b79d2d204359bdcf9ef7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tickets"
+              }
+            },
+            "Property": "SLA Target %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "002d883c985ea7d81e41",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tickets"
+              }
+            },
+            "Property": "Resolved within Time %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0541ef49fdba50c108ca",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dealers"
+              }
+            },
+            "Property": "city"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

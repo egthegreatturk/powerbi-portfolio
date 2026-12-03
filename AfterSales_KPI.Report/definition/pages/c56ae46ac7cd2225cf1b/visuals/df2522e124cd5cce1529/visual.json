@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "df2522e124cd5cce1529",
+  "position": {
+    "x": 260.69275354280484,
+    "y": 0,
+    "z": 5001,
+    "height": 540.128123353393,
+    "width": 698.58842452647048,
+    "tabOrder": 5001
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Year Month"
+                }
+              },
+              "queryRef": "Date.Year Month",
+              "nativeQueryRef": "Year Month",
+              "active": true
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ServiceVisits"
+                    }
+                  },
+                  "Property": "Service CSAT Average"
+                }
+              },
+              "queryRef": "ServiceVisits.Service CSAT Average",
+              "nativeQueryRef": "Service CSAT Average",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ServiceVisits"
+                    }
+                  },
+                  "Property": "Delivery %"
+                }
+              },
+              "queryRef": "ServiceVisits.Delivery %",
+              "nativeQueryRef": "Delivery %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e73c64c0900d72217620",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Date"
+              }
+            },
+            "Property": "Year Month"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ac2f2bea030568af06ee",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ServiceVisits"
+              }
+            },
+            "Property": "Service CSAT Average"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "cb74c7b8d5f2fe395550",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ServiceVisits"
+              }
+            },
+            "Property": "Delivery %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

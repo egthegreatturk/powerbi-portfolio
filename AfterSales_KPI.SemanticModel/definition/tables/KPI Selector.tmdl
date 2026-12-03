@@ -16,6 +16,18 @@ table 'KPI Selector'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'KPIs on Target' = ```
+			
+			    if (KpiTargets[30 day comeback Status] = "green", 1, 0)
+			    + if(KpiTargets[Call Center CSAT Status] = "green", 1, 0)
+			    + if(KpiTargets[Delivery KPI Status] = "green",1 ,0)
+			    + if(KpiTargets[First Response SLA Status] = "green", 1, 0)
+			    + if(KpiTargets[Service CSAT Status] = "green", 1, 0)
+			    + if(KpiTargets[Resolution Status] = "green", 1, 0)
+			```
+		formatString: 0
+		lineageTag: 8f11f716-9942-4da2-a4ce-24f872d3907b
+
 	column 'KPI Selector'
 		lineageTag: 1fdd209f-5c83-4f31-8467-6daf3f0af05c
 		summarizeBy: none
@@ -67,7 +79,7 @@ table 'KPI Selector'
 				    ("On-Time Delivery", NAMEOF('ServiceVisits'[Delivery %]), 2, "Zamanında Teslim %"),
 				    ("Call Center CSAT", NAMEOF('Tickets'[Call Center CSAT Average]), 3, "Çağrı Merkezi CSAT"),
 				    ("First Response SLA", NAMEOF('Tickets'[SLA Target %]), 4, "İlk Yanıt SLA %"),
-				    ("Resolution SLA %", NAMEOF('Tickets'[Resolved within Time %]), 5, "Çözüm SLA %")
+				    ("Resolution SLA", NAMEOF('Tickets'[Resolved within Time %]), 5, "Çözüm SLA %")
 				}
 
 	annotation PBI_Id = 04be7758c3c04920bd1a2defc46d348b
